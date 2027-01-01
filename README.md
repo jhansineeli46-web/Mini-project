@@ -28,9 +28,4 @@ This project is developed using Python and Streamlit. It provides a simple and u
 ## Author
 Student Project
 ## Live Demo
-
-Click below to open the working application:
-
-## Live Demo
-
-[Open Project Timesheet Status Reporter](PASTE_YOUR_STREAMLIT_APP_URL_HERE)
+[Open Project Timesheet Status Reporter](https://your-app-name.streamlit.app)
