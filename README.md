@@ -31,4 +31,6 @@ Student Project
 
 Click below to open the working application:
 
-[Open Project Timesheet Status Reporter](https://mini-project-2wnjc2sxuagx6vjc4pndr.streamlit.app)
+## Live Demo
+
+[Open Project Timesheet Status Reporter](PASTE_YOUR_STREAMLIT_APP_URL_HERE)
