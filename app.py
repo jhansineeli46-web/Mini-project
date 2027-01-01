@@ -1,6 +1,7 @@
 
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 
 # ----------------------------------
 # PAGE CONFIGURATION
@@ -147,15 +148,28 @@ REQUIRED_COLUMNS = [
 # DATA PROCESSING
 # ----------------------------------
 
-if uploaded_file is None:
-
-    st.info("Please upload your timesheets.csv file using the sidebar.")
-
-    st.stop()
-
 try:
 
-    df = pd.read_csv(uploaded_file)
+    # Use the visitor's uploaded CSV when available.
+    if uploaded_file is not None:
+        df = pd.read_csv(uploaded_file)
+        st.sidebar.success("Using your uploaded CSV file.")
+
+    # Otherwise, automatically load the sample dataset included with the app.
+    else:
+        sample_file = Path(__file__).resolve().parent / "data" / "timesheets.csv"
+
+        if not sample_file.exists():
+            st.error(
+                "The sample dataset was not found. Please upload a CSV file "
+                "using the sidebar, or make sure data/timesheets.csv is included "
+                "in the project."
+            )
+            st.stop()
+
+        df = pd.read_csv(sample_file)
+        st.sidebar.info("Using the built-in sample dataset.")
+
 
     if df.empty:
         st.error("Uploaded CSV file is empty.")
